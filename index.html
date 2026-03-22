@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aniket Pratap Singh — Agentic AI & Full Stack Engineer</title>
+<meta name="description" content="Portfolio of Aniket Pratap Singh — Agentic AI & Backend Engineer at TCS. LangGraph, LangChain, Spring Boot, React.js, AWS."/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060a10;--bg2:#0b1220;--bg3:#0f1828;
+  --blue:#2563eb;--blue2:#3b82f6;--blue3:#60a5fa;--blue4:#93c5fd;
+  --cyan:#06b6d4;--cyan2:#22d3ee;--green:#10b981;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:rgba(59,130,246,0.15);--border2:rgba(59,130,246,0.28);
+  --card:rgba(11,18,32,0.92);
+  --mono:'Space Mono',monospace;--sans:'Syne',sans-serif;
+  --glow:0 0 30px rgba(37,99,235,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:8px;height:8px;background:var(--blue2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(59,130,246,0.55);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+body.hov #cur{width:14px;height:14px;background:var(--cyan);}
+body.hov #cur-ring{width:44px;height:44px;border-color:rgba(6,182,212,0.7);}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(37,99,235,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.03) 1px,transparent 1px);background-size:64px 64px;z-index:0;pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 3.5rem;backdrop-filter:blur(16px);background:rgba(6,10,16,.8);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 4px 40px rgba(0,0,0,.5);}
+.logo{font-family:var(--mono);font-size:.82rem;color:var(--blue2);letter-spacing:.12em;text-decoration:none;}
+.logo em{color:var(--text3);font-style:normal;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{font-family:var(--mono);font-size:.7rem;color:var(--text3);text-decoration:none;letter-spacing:.1em;transition:color .2s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--blue2);transition:width .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-dl{font-family:var(--mono);font-size:.68rem;padding:.4rem 1rem;border:1px solid var(--blue2);color:var(--blue2);text-decoration:none;letter-spacing:.08em;transition:all .25s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));}
+.nav-dl:hover{background:var(--blue2);color:#fff;}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 400px;align-items:center;padding:0 3.5rem;gap:4rem;position:relative;z-index:2;overflow:hidden;}
+.hglow{position:absolute;width:650px;height:650px;background:radial-gradient(circle,rgba(37,99,235,.12),transparent 70%);top:5%;left:10%;pointer-events:none;animation:gp 6s ease-in-out infinite;}
+.hglow2{position:absolute;width:380px;height:380px;background:radial-gradient(circle,rgba(6,182,212,.07),transparent 70%);bottom:5%;right:5%;pointer-events:none;animation:gp 9s ease-in-out infinite reverse;}
+.hero-l{padding-top:5rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.65rem;color:var(--cyan);border:1px solid rgba(6,182,212,.22);padding:.32rem .8rem;margin-bottom:1.6rem;letter-spacing:.1em;opacity:0;animation:fu .5s .2s forwards;}
+.bdot{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pk 2s infinite;}
+.hero-name{font-size:clamp(3rem,6.5vw,5.8rem);font-weight:800;line-height:.92;margin-bottom:1.2rem;opacity:0;animation:fu .6s .4s forwards;}
+.hero-name .s{display:block;color:var(--text);}
+.hero-name .o{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(59,130,246,.4);}
+.hero-sub{font-family:var(--mono);font-size:.88rem;color:var(--text2);line-height:1.85;margin-bottom:2rem;max-width:500px;opacity:0;animation:fu .6s .6s forwards;}
+.hero-sub .h1{color:var(--blue3);}.hero-sub .h2{color:var(--cyan2);}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;opacity:0;animation:fu .6s .8s forwards;}
+.bp{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;padding:.8rem 1.8rem;background:var(--blue);color:#fff;text-decoration:none;transition:all .25s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+.bp:hover{background:var(--blue2);transform:translateY(-2px);}
+.bo{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;padding:.8rem 1.8rem;border:1px solid var(--border2);color:var(--text2);text-decoration:none;transition:all .25s;}
+.bo:hover{border-color:var(--blue2);color:var(--text);}
+.socials{display:flex;gap:1rem;opacity:0;animation:fu .5s 1s forwards;}
+.sb{display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.65rem;color:var(--text3);text-decoration:none;padding:.4rem .85rem;border:1px solid var(--border);transition:all .25s;letter-spacing:.07em;}
+.sb svg{width:13px;height:13px;}
+.sb:hover{color:var(--blue2);border-color:var(--blue2);}
+.hero-r{opacity:0;animation:fi .8s .5s forwards;}
+.hcard{background:var(--card);border:1px solid var(--border);padding:1.6rem;backdrop-filter:blur(14px);}
+.hch{display:flex;align-items:center;gap:.4rem;margin-bottom:1.4rem;}
+.hcd{width:8px;height:8px;border-radius:50%;}
+.hcd.r{background:#ef4444;}.hcd.y{background:#f59e0b;}.hcd.g{background:#10b981;}
+.hct{font-family:var(--mono);font-size:.6rem;color:var(--text3);margin-left:.4rem;letter-spacing:.08em;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.scell{background:var(--bg3);padding:1.1rem;text-align:center;}
+.sn{font-family:var(--sans);font-size:2rem;font-weight:800;color:var(--blue2);line-height:1;}
+.sl{font-family:var(--mono);font-size:.58rem;color:var(--text3);margin-top:.25rem;letter-spacing:.1em;}
+.sbars{margin-top:1.4rem;display:flex;flex-direction:column;gap:.85rem;}
+.sbi{display:flex;flex-direction:column;gap:.28rem;}
+.sbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.6rem;color:var(--text3);}
+.sbt{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;}
+.sbf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1);}
+.sbf.on{transform:scaleX(1);}
+.hscroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.56rem;color:var(--text3);letter-spacing:.15em;opacity:0;animation:fi .5s 1.3s forwards;z-index:3;}
+.sbar2{width:1px;height:44px;background:linear-gradient(var(--blue2),transparent);animation:sp 2s infinite;}
+
+/* SECTIONS */
+section{position:relative;z-index:2;padding:6rem 3.5rem;}
+.ey{font-family:var(--mono);font-size:.66rem;color:var(--cyan);letter-spacing:.18em;margin-bottom:.6rem;}
+.ey::before{content:'// ';}
+.sh{font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:800;line-height:1.1;margin-bottom:2.8rem;}
+.sh span{color:transparent;-webkit-text-stroke:1px var(--blue);}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.atext p{font-size:.93rem;line-height:1.9;color:var(--text2);margin-bottom:1rem;}
+.atext strong{color:var(--text);}.atext .h1{color:var(--blue3);}.atext .h2{color:var(--cyan);}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.6rem;}
+.tag{font-family:var(--mono);font-size:.6rem;padding:.25rem .65rem;border:1px solid var(--border);color:var(--text3);letter-spacing:.06em;transition:all .2s;}
+.tag:hover{border-color:var(--blue2);color:var(--blue2);}
+.aright{display:flex;flex-direction:column;gap:1.1rem;}
+.tlcard{background:var(--card);border:1px solid var(--border);padding:1.5rem;}
+.tclabel{font-family:var(--mono);font-size:.6rem;color:var(--cyan);letter-spacing:.14em;margin-bottom:1.1rem;}
+.tli{display:flex;gap:.85rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.tli:last-child{border:none;padding-bottom:0;}
+.tld{width:8px;height:8px;min-width:8px;border-radius:50%;margin-top:.28rem;box-shadow:0 0 7px currentColor;}
+.tld.b{background:var(--blue2);color:var(--blue2);}
+.tld.c{background:var(--cyan);color:var(--cyan);}
+.tld.d{background:var(--text3);color:var(--text3);box-shadow:none;}
+.tlt{font-weight:700;font-size:.86rem;color:var(--text);}
+.tls{font-family:var(--mono);font-size:.63rem;color:var(--text3);margin-top:.12rem;}
+.tdate{font-family:var(--mono);font-size:.58rem;color:var(--blue2);margin-top:.12rem;}
+.mcard{background:var(--card);border:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;}
+.mc{text-align:center;padding:.9rem .5rem;border-right:1px solid var(--border);}
+.mc:last-child{border:none;}
+.mn{font-size:1.7rem;font-weight:800;color:var(--blue2);}
+.ml{font-family:var(--mono);font-size:.56rem;color:var(--text3);margin-top:.18rem;letter-spacing:.08em;}
+
+/* SKILLS */
+#skills{background:var(--bg);}
+.skgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.skc{background:var(--card);border:1px solid var(--border);padding:1.5rem;transition:all .3s;position:relative;overflow:hidden;}
+.skc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.skc:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:var(--glow);}
+.skc:hover::before{transform:scaleX(1);}
+.skico{font-size:1.3rem;margin-bottom:.8rem;}
+.skt{font-weight:700;font-size:.88rem;margin-bottom:.8rem;}
+.skps{display:flex;flex-wrap:wrap;gap:.32rem;}
+.skp{font-family:var(--mono);font-size:.57rem;padding:.2rem .5rem;background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.18);color:var(--blue3);letter-spacing:.04em;}
+.skp.c{background:rgba(6,182,212,.07);border-color:rgba(6,182,212,.18);color:var(--cyan);}
+.skp.d{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07);color:var(--text3);}
+
+/* PROJECTS */
+#projects{background:var(--bg2);}
+.pfilt{display:flex;gap:.55rem;margin-bottom:2.2rem;flex-wrap:wrap;}
+.fb{font-family:var(--mono);font-size:.63rem;padding:.32rem .75rem;border:1px solid var(--border);color:var(--text3);background:transparent;cursor:none;letter-spacing:.08em;transition:all .2s;}
+.fb.act,.fb:hover{border-color:var(--blue2);color:var(--blue2);}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.pc{background:var(--card);border:1px solid var(--border);transition:all .35s;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.pc.ft{grid-column:span 2;}
+.pc:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:var(--glow);}
+.pvis{position:relative;overflow:hidden;border-bottom:1px solid var(--border);flex-shrink:0;height:175px;}
+.pc.ft .pvis{height:210px;}
+.pvis svg{width:100%;height:100%;}
+.vov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,var(--card) 100%);}
+.lbadge{position:absolute;top:.7rem;right:.7rem;font-family:var(--mono);font-size:.56rem;padding:.22rem .55rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#10b981;letter-spacing:.08em;display:flex;align-items:center;gap:.3rem;}
+.ldot{width:5px;height:5px;background:#10b981;border-radius:50%;animation:pk 2s infinite;}
+.pbody{padding:1.3rem;display:flex;flex-direction:column;flex:1;}
+.pnum{font-family:var(--mono);font-size:.58rem;color:var(--text3);margin-bottom:.45rem;letter-spacing:.1em;}
+.ptit{font-weight:700;font-size:.98rem;margin-bottom:.45rem;color:var(--text);}
+.pc.ft .ptit{font-size:1.18rem;}
+.pdesc{font-size:.8rem;color:var(--text3);line-height:1.7;margin-bottom:.9rem;flex:1;}
+.pstack{display:flex;flex-wrap:wrap;gap:.32rem;margin-bottom:1rem;}
+.st{font-family:var(--mono);font-size:.56rem;padding:.18rem .48rem;background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.18);color:var(--cyan);}
+.plinks{display:flex;gap:.7rem;margin-top:auto;}
+.pl{font-family:var(--mono);font-size:.63rem;color:var(--blue2);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:color .2s;}
+.pl:hover{color:var(--cyan);}
+.pl svg{width:11px;height:11px;}
+.pl.lv{color:var(--green);}
+.pl.lv:hover{color:#34d399;}
+
+/* EXP */
+#experience{background:var(--bg);}
+.ewrap{max-width:800px;}
+.ec{border:1px solid var(--border);background:var(--card);padding:2rem;margin-bottom:1.1rem;position:relative;}
+.ec::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--blue),var(--cyan));}
+.etop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;gap:1rem;}
+.erole{font-weight:700;font-size:1.05rem;color:var(--text);}
+.eco{font-family:var(--mono);font-size:.7rem;color:var(--blue2);margin-top:.22rem;}
+.eperiod{font-family:var(--mono);font-size:.63rem;color:var(--text3);text-align:right;white-space:nowrap;}
+.eproj{margin-bottom:1.3rem;}
+.eproj:last-child{margin-bottom:0;}
+.eplabel{font-family:var(--mono);font-size:.63rem;color:var(--cyan);padding:.25rem .6rem;background:rgba(6,182,212,.06);border-left:2px solid var(--cyan);display:inline-block;margin-bottom:.65rem;}
+.ebuls{list-style:none;}
+.ebuls li{font-size:.83rem;color:var(--text2);padding:.26rem 0 .26rem 1.1rem;position:relative;line-height:1.65;}
+.ebuls li::before{content:'▸';position:absolute;left:0;color:var(--blue2);font-size:.63rem;top:.37rem;}
+
+/* CONTACT */
+#contact{background:var(--bg2);}
+.cwrap{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;}
+.cintro p{font-size:.9rem;color:var(--text2);line-height:1.85;margin-bottom:1.8rem;}
+.clinks{display:flex;flex-direction:column;gap:.75rem;}
+.cl{display:flex;align-items:center;gap:.85rem;font-family:var(--mono);font-size:.7rem;color:var(--text3);text-decoration:none;padding:.75rem 1rem;border:1px solid var(--border);transition:all .25s;}
+.cl:hover{border-color:var(--blue2);color:var(--text);background:rgba(37,99,235,.05);}
+.clico{width:15px;height:15px;color:var(--blue2);flex-shrink:0;}
+.cllabel{color:var(--blue2);}
+.cform{display:flex;flex-direction:column;gap:.95rem;}
+.fg{display:flex;flex-direction:column;gap:.38rem;}
+.fl{font-family:var(--mono);font-size:.6rem;color:var(--text3);letter-spacing:.1em;}
+.fi,.ft{background:rgba(255,255,255,.025);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:.78rem;padding:.78rem 1rem;outline:none;transition:border-color .2s;resize:none;width:100%;}
+.fi:focus,.ft:focus{border-color:var(--blue2);}
+.fi::placeholder,.ft::placeholder{color:var(--text3);}
+.ft{min-height:115px;}
+.fsub{font-family:var(--mono);font-size:.73rem;letter-spacing:.08em;padding:.82rem 1.8rem;background:var(--blue);color:#fff;border:none;cursor:none;transition:all .25s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));align-self:flex-start;}
+.fsub:hover{background:var(--blue2);}
+
+footer{background:var(--bg);border-top:1px solid var(--border);padding:1.6rem 3.5rem;display:flex;justify-content:space-between;align-items:center;z-index:2;position:relative;}
+.fcp{font-family:var(--mono);font-size:.6rem;color:var(--text3);}
+.fcp span{color:var(--blue2);}
+.fls{display:flex;gap:1.4rem;}
+.fls a{font-family:var(--mono);font-size:.6rem;color:var(--text3);text-decoration:none;transition:color .2s;}
+.fls a:hover{color:var(--blue2);}
+.btt{font-family:var(--mono);font-size:.6rem;color:var(--text3);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:color .2s;}
+.btt:hover{color:var(--blue2);}
+
+.rev{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);}
+.rev.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}.d5{transition-delay:.4s;}.d6{transition-delay:.48s;}
+
+@keyframes fu{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+@keyframes gp{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.07);opacity:.7;}}
+@keyframes pk{0%,100%{opacity:1;}50%{opacity:.25;}}
+@keyframes sp{0%,100%{transform:scaleY(1);opacity:1;}50%{transform:scaleY(.5);opacity:.4;}}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+@media(max-width:960px){
+  nav{padding:.9rem 1.5rem;}.nav-links{display:none;}
+  #hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;gap:2rem;}
+  .hero-r{display:none;}
+  section{padding:4rem 1.5rem;}
+  .agrid,.cwrap{grid-template-columns:1fr;gap:2rem;}
+  .skgrid{grid-template-columns:1fr 1fr;}
+  .pgrid{grid-template-columns:1fr;}
+  .pc.ft{grid-column:span 1;}
+  footer{flex-direction:column;gap:.8rem;padding:1.3rem;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div class="bg-grid"></div>
+
+<nav id="nav">
+  <a class="logo" href="#hero">APS<em>.dev</em></a>
+  <div class="nav-links">
+    <a href="#about">about</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="#contact">contact</a>
+  </div>
+  <a class="nav-dl" href="Aniket_Pratap_Singh_Resume.pdf" download>resume.pdf ↓</a>
+</nav>
+
+<section id="hero">
+  <div class="hglow"></div><div class="hglow2"></div>
+  <div class="hero-l">
+    <div class="hero-badge"><span class="bdot"></span><span id="badge-txt"></span></div>
+    <h1 class="hero-name"><span class="s">Aniket</span><span class="o">Pratap Singh</span></h1>
+    <p class="hero-sub"><span class="h1">Agentic AI &amp; Backend Engineer</span> at TCS —<br/>building <span class="h2">LLM-powered systems</span>, enterprise Java backends,<br/>multi-agent RAG pipelines &amp; full-stack apps.</p>
+    <div class="hero-ctas">
+      <a class="bp" href="#projects">explore_projects()</a>
+      <a class="bo" href="#contact">get_in_touch()</a>
+    </div>
+    <div class="socials">
+      <a class="sb" href="https://github.com/anikettttt123" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>GitHub
+      </a>
+      <a class="sb" href="https://www.linkedin.com/in/aniket-pratap-singh-482738214/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn
+      </a>
+      <a class="sb" href="mailto:helloaniket12@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email
+      </a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hcard">
+      <div class="hch"><div class="hcd r"></div><div class="hcd y"></div><div class="hcd g"></div><span class="hct">aniket@tcs ~ profile.json</span></div>
+      <div class="sgrid">
+        <div class="scell"><div class="sn">~2</div><div class="sl">YRS_EXP</div></div>
+        <div class="scell"><div class="sn">7+</div><div class="sl">PROJECTS</div></div>
+        <div class="scell"><div class="sn">31</div><div class="sl">REPOS</div></div>
+        <div class="scell"><div class="sn">8.68</div><div class="sl">CGPA</div></div>
+      </div>
+      <div class="sbars" id="sbars">
+        <div class="sbi"><div class="sbl"><span>Agentic AI / LLMs</span><span>92%</span></div><div class="sbt"><div class="sbf" data-w=".92"></div></div></div>
+        <div class="sbi"><div class="sbl"><span>Spring Boot / Java</span><span>88%</span></div><div class="sbt"><div class="sbf" data-w=".88"></div></div></div>
+        <div class="sbi"><div class="sbl"><span>React.js / Frontend</span><span>78%</span></div><div class="sbt"><div class="sbf" data-w=".78"></div></div></div>
+        <div class="sbi"><div class="sbl"><span>AWS / DevOps</span><span>72%</span></div><div class="sbt"><div class="sbf" data-w=".72"></div></div></div>
+        <div class="sbi"><div class="sbl"><span>n8n / Automation</span><span>68%</span></div><div class="sbt"><div class="sbf" data-w=".68"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hscroll"><span>SCROLL</span><div class="sbar2"></div></div>
+</section>
+
+<section id="about">
+  <div class="ey">about_me</div>
+  <h2 class="sh">Who I <span>Am</span></h2>
+  <div class="agrid">
+    <div class="atext rev">
+      <p>I'm an <strong>Agentic AI &amp; Backend Engineer</strong> at <strong>Tata Consultancy Services (TCS)</strong>, Pune — building enterprise-grade backend systems for vehicle manufacturing and AI-powered automation for supply chain workflows.</p>
+      <p>My day job: <span class="h1">Java 21, Spring Boot, Spring Security, MySQL at scale</span>. My nights: <span class="h2">LangGraph, LangChain, multi-agent RAG, FastAPI, Streamlit</span> — shipping real AI systems with streaming, tool calling, memory, and human-in-the-loop workflows.</p>
+      <p>I hold a <strong>B.Tech in AI &amp; Machine Learning</strong> (CGPA: 8.68) from Gyan Ganga Institute. I actively invest in equities and track macro trends with the same rigor I apply to engineering.</p>
+      <div class="tags">
+        <span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">React.js</span><span class="tag">FastAPI</span><span class="tag">AWS</span><span class="tag">Pydantic AI</span><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">Kubernetes*</span><span class="tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="aright">
+      <div class="tlcard rev d2">
+        <div class="tclabel">// career_timeline</div>
+        <div class="tli"><div class="tld b"></div><div><div class="tlt">Assistant System Engineer</div><div class="tls">Tata Consultancy Services (TCS)</div><div class="tdate">Aug 2025 – Present · Pune</div></div></div>
+        <div class="tli"><div class="tld c"></div><div><div class="tlt">B.Tech — AI &amp; Machine Learning</div><div class="tls">Gyan Ganga Institute of Technology and Sciences</div><div class="tdate">2020 – 2024 · CGPA: 8.68/10</div></div></div>
+        <div class="tli"><div class="tld d"></div><div><div class="tlt">Open Source Projects</div><div class="tls">AgenticRAG Studio, Chatbots, Healthcare Microservices</div><div class="tdate">Ongoing · 31 repos on GitHub</div></div></div>
+      </div>
+      <div class="mcard rev d3">
+        <div class="mc"><div class="mn">~40%</div><div class="ml">API_SPEEDUP</div></div>
+        <div class="mc"><div class="mn">~60%</div><div class="ml">ERROR_CUT</div></div>
+        <div class="mc"><div class="mn">8h/wk</div><div class="ml">TIME_SAVED</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="ey">technical_skills</div>
+  <h2 class="sh">My <span>Stack</span></h2>
+  <div class="skgrid">
+    <div class="skc rev"><div class="skico">⚙️</div><div class="skt">Backend &amp; APIs</div><div class="skps"><span class="skp">Java 21</span><span class="skp">Spring Boot</span><span class="skp">Spring Security</span><span class="skp">JWT/RBAC</span><span class="skp">REST APIs</span><span class="skp">Microservices</span><span class="skp">FastAPI</span><span class="skp">Maven</span></div></div>
+    <div class="skc rev d1"><div class="skico">🤖</div><div class="skt">Agentic AI &amp; LLMs</div><div class="skps"><span class="skp c">LangChain</span><span class="skp c">LangGraph</span><span class="skp c">Agentic RAG</span><span class="skp c">ReAct Agents</span><span class="skp c">Tool Calling</span><span class="skp c">LangSmith</span><span class="skp c">OpenAI API</span><span class="skp c">Ollama</span><span class="skp c">Groq</span></div></div>
+    <div class="skc rev d2"><div class="skico">🗄️</div><div class="skt">Vector &amp; Retrieval</div><div class="skps"><span class="skp">FAISS</span><span class="skp">ChromaDB</span><span class="skp">AstraDB</span><span class="skp">RAG Pipelines</span><span class="skp">Embeddings</span><span class="skp">Pydantic AI</span></div></div>
+    <div class="skc rev d3"><div class="skico">🎨</div><div class="skt">Frontend</div><div class="skps"><span class="skp">React.js</span><span class="skp">JavaScript ES6+</span><span class="skp">HTML5</span><span class="skp">CSS3</span><span class="skp">Streamlit</span><span class="skp">REST Integration</span></div></div>
+    <div class="skc rev d4"><div class="skico">☁️</div><div class="skt">DevOps &amp; Cloud</div><div class="skps"><span class="skp">AWS EC2/RDS/S3</span><span class="skp">Docker</span><span class="skp d">Kubernetes*</span><span class="skp">GitHub Actions</span><span class="skp">Jenkins</span><span class="skp">CI/CD</span><span class="skp">Git</span></div></div>
+    <div class="skc rev d5"><div class="skico">⚡</div><div class="skt">Automation &amp; Tools</div><div class="skps"><span class="skp c">n8n</span><span class="skp">MySQL</span><span class="skp">Postman</span><span class="skp">LangServe</span><span class="skp">EDIFACT/VDA</span><span class="skp">Prompt Eng.</span></div></div>
+  </div>
+  <p style="font-family:var(--mono);font-size:.56rem;color:var(--text3);margin-top:.8rem;">* currently learning</p>
+</section>
+
+<section id="projects">
+  <div class="ey">projects</div>
+  <h2 class="sh">Things I've <span>Built</span></h2>
+  <div class="pfilt">
+    <button class="fb act" data-f="all">all</button>
+    <button class="fb" data-f="ai">agentic_ai</button>
+    <button class="fb" data-f="fs">full_stack</button>
+    <button class="fb" data-f="lv">live_demos</button>
+  </div>
+  <div class="pgrid">
+
+    <!-- 01 AgenticRAG FEATURED -->
+    <div class="pc ft rev" data-tags="ai fs">
+      <div class="pvis">
+        <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#060a10"/><stop offset="100%" stop-color="#0d1a2e"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <rect width="680" height="210" fill="url(#lg1)"/>
+          <g stroke="rgba(37,99,235,0.1)" stroke-width="0.5"><line x1="0" y1="42" x2="680" y2="42"/><line x1="0" y1="84" x2="680" y2="84"/><line x1="0" y1="126" x2="680" y2="126"/><line x1="0" y1="168" x2="680" y2="168"/><line x1="136" y1="0" x2="136" y2="210"/><line x1="272" y1="0" x2="272" y2="210"/><line x1="408" y1="0" x2="408" y2="210"/><line x1="544" y1="0" x2="544" y2="210"/></g>
+          <circle cx="100" cy="105" r="26" fill="rgba(37,99,235,0.15)" stroke="#2563eb" stroke-width="1" filter="url(#gl)"/>
+          <text x="100" y="101" text-anchor="middle" fill="#60a5fa" font-size="9" font-family="monospace">USER</text><text x="100" y="113" text-anchor="middle" fill="#60a5fa" font-size="8" font-family="monospace">AGENT</text>
+          <circle cx="100" cy="105" r="38" fill="none" stroke="#2563eb" stroke-width="0.5" opacity="0.3"><animate attributeName="r" values="26;42;26" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="260" cy="65" r="24" fill="rgba(6,182,212,0.12)" stroke="#06b6d4" stroke-width="1" filter="url(#gl)"/>
+          <text x="260" y="61" text-anchor="middle" fill="#22d3ee" font-size="8" font-family="monospace">RAG</text><text x="260" y="73" text-anchor="middle" fill="#22d3ee" font-size="7" font-family="monospace">AGENT</text>
+          <circle cx="260" cy="148" r="24" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1" filter="url(#gl)"/>
+          <text x="260" y="144" text-anchor="middle" fill="#10b981" font-size="8" font-family="monospace">TOOL</text><text x="260" y="156" text-anchor="middle" fill="#10b981" font-size="7" font-family="monospace">AGENT</text>
+          <circle cx="420" cy="105" r="30" fill="rgba(37,99,235,0.18)" stroke="#3b82f6" stroke-width="1.5" filter="url(#gl)"/>
+          <text x="420" y="100" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-family="monospace">LANG</text><text x="420" y="113" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-family="monospace">GRAPH</text>
+          <rect x="530" y="62" width="90" height="22" rx="3" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="0.7"/>
+          <text x="575" y="76" text-anchor="middle" fill="#60a5fa" font-size="7" font-family="monospace">FAISS / CHROMA</text>
+          <rect x="530" y="95" width="90" height="22" rx="3" fill="rgba(6,182,212,0.09)" stroke="#06b6d4" stroke-width="0.7"/>
+          <text x="575" y="109" text-anchor="middle" fill="#22d3ee" font-size="7" font-family="monospace">LANGSMITH</text>
+          <rect x="530" y="128" width="90" height="22" rx="3" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="0.7"/>
+          <text x="575" y="142" text-anchor="middle" fill="#10b981" font-size="7" font-family="monospace">FASTAPI / UI</text>
+          <g stroke="url(#lg2)" stroke-width="0.9" fill="none" opacity="0.55"><path d="M126 95 L236 72"/><path d="M126 115 L236 141"/><path d="M284 65 L390 92"/><path d="M284 148 L390 118"/><path d="M450 95 L530 73"/><path d="M450 105 L530 106"/><path d="M450 115 L530 139"/></g>
+          <text x="14" y="18" fill="rgba(59,130,246,0.38)" font-size="8" font-family="monospace">AGENTIC RAG STUDIO — MULTI-AGENT PIPELINE</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">01 — FEATURED PROJECT</div>
+        <div class="ptit">AgenticRAG Studio — Multi-Agent AI Platform</div>
+        <div class="pdesc">Production-grade multi-agent RAG system with stateful LangGraph agents — tool calling, memory persistence, streaming tokens, and human-in-the-loop workflows. Dual vector store (FAISS + ChromaDB), OpenAI/Ollama backend, full LangSmith tracing, FastAPI REST layer &amp; Streamlit Cloud UI.</div>
+        <div class="pstack"><span class="st">LangGraph</span><span class="st">LangChain</span><span class="st">FastAPI</span><span class="st">Streamlit</span><span class="st">LangSmith</span><span class="st">OpenAI</span><span class="st">FAISS</span><span class="st">ChromaDB</span></div>
+        <div class="plinks"><a class="pl" href="https://github.com/anikettttt123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a></div>
+      </div>
+    </div>
+
+    <!-- 02 Basic Chatbot LIVE -->
+    <div class="pc rev d1" data-tags="ai lv">
+      <div class="pvis">
+        <div class="lbadge"><span class="ldot"></span>LIVE</div>
+        <svg viewBox="0 0 330 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="330" height="175" fill="#060a10"/>
+          <g stroke="rgba(37,99,235,0.08)" stroke-width="0.5"><line x1="0" y1="35" x2="330" y2="35"/><line x1="0" y1="70" x2="330" y2="70"/><line x1="0" y1="105" x2="330" y2="105"/><line x1="0" y1="140" x2="330" y2="140"/></g>
+          <rect x="18" y="18" width="294" height="140" rx="5" fill="rgba(13,20,32,0.95)" stroke="rgba(37,99,235,0.22)" stroke-width="0.8"/>
+          <rect x="18" y="18" width="294" height="24" rx="5" fill="rgba(37,99,235,0.1)"/>
+          <circle cx="34" cy="30" r="5" fill="rgba(6,182,212,0.5)" stroke="#06b6d4" stroke-width="0.8"/>
+          <text x="46" y="34" fill="#60a5fa" font-size="7.5" font-family="monospace">BasicChatbot · LangChain + Groq</text>
+          <rect x="28" y="52" width="125" height="16" rx="3" fill="rgba(37,99,235,0.15)" stroke="rgba(37,99,235,0.28)" stroke-width="0.5"/>
+          <text x="36" y="63" fill="#93c5fd" font-size="6.5" font-family="monospace">Hello! How can I help you?</text>
+          <rect x="178" y="74" width="120" height="16" rx="3" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.22)" stroke-width="0.5"/>
+          <text x="186" y="85" fill="#22d3ee" font-size="6.5" font-family="monospace">Explain LangChain agents</text>
+          <rect x="28" y="97" width="200" height="25" rx="3" fill="rgba(37,99,235,0.12)" stroke="rgba(37,99,235,0.22)" stroke-width="0.5"/>
+          <text x="36" y="108" fill="#93c5fd" font-size="6.5" font-family="monospace">LangChain agents use LLMs to decide</text>
+          <text x="36" y="118" fill="#93c5fd" font-size="6.5" font-family="monospace">which tools to call and when...</text>
+          <rect x="28" y="130" width="240" height="16" rx="3" fill="rgba(255,255,255,0.02)" stroke="rgba(59,130,246,0.22)" stroke-width="0.5"/>
+          <text x="36" y="141" fill="rgba(100,116,139,0.55)" font-size="6.5" font-family="monospace">Ask anything...</text>
+          <rect x="276" y="130" width="26" height="16" rx="2" fill="rgba(37,99,235,0.45)"/>
+          <text x="289" y="141" text-anchor="middle" fill="#fff" font-size="8" font-family="monospace">→</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">02 — LIVE DEMO</div>
+        <div class="ptit">Basic AI Chatbot</div>
+        <div class="pdesc">End-to-end conversational AI chatbot built with LangChain and Groq LLM. Multi-turn memory, streaming responses, and a clean Streamlit interface — deployed live on Streamlit Cloud.</div>
+        <div class="pstack"><span class="st">LangChain</span><span class="st">Groq</span><span class="st">Python</span><span class="st">Streamlit</span></div>
+        <div class="plinks">
+          <a class="pl lv" href="https://basicchatbot-aniket.streamlit.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Live Demo</a>
+          <a class="pl" href="https://github.com/anikettttt123/BasicChatbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Chatbot with Web LIVE -->
+    <div class="pc rev d2" data-tags="ai lv">
+      <div class="pvis">
+        <div class="lbadge"><span class="ldot"></span>LIVE</div>
+        <svg viewBox="0 0 330 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="330" height="175" fill="#060a10"/>
+          <g stroke="rgba(6,182,212,0.07)" stroke-width="0.5"><line x1="0" y1="35" x2="330" y2="35"/><line x1="0" y1="70" x2="330" y2="70"/><line x1="0" y1="105" x2="330" y2="105"/><line x1="0" y1="140" x2="330" y2="140"/></g>
+          <rect x="18" y="14" width="132" height="148" rx="4" fill="rgba(13,20,32,0.95)" stroke="rgba(6,182,212,0.2)" stroke-width="0.8"/>
+          <text x="84" y="30" text-anchor="middle" fill="#22d3ee" font-size="7.5" font-family="monospace">WEB SEARCH</text>
+          <circle cx="84" cy="78" r="28" fill="none" stroke="rgba(6,182,212,0.25)" stroke-width="1"/>
+          <ellipse cx="84" cy="78" rx="13" ry="28" fill="none" stroke="rgba(6,182,212,0.18)" stroke-width="0.7"/>
+          <line x1="56" y1="78" x2="112" y2="78" stroke="rgba(6,182,212,0.18)" stroke-width="0.7"/>
+          <line x1="60" y1="63" x2="108" y2="63" stroke="rgba(6,182,212,0.12)" stroke-width="0.5"/>
+          <line x1="60" y1="93" x2="108" y2="93" stroke="rgba(6,182,212,0.12)" stroke-width="0.5"/>
+          <circle cx="84" cy="78" r="5" fill="#06b6d4" opacity="0.9"><animate attributeName="r" values="5;9;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.2;0.9" dur="2s" repeatCount="indefinite"/></circle>
+          <rect x="26" y="118" width="116" height="8" rx="2" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.18)" stroke-width="0.5"/>
+          <rect x="26" y="130" width="96" height="7" rx="2" fill="rgba(6,182,212,0.07)"/>
+          <rect x="26" y="142" width="106" height="7" rx="2" fill="rgba(6,182,212,0.05)"/>
+          <defs><marker id="arr" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#2563eb"/></marker></defs>
+          <path d="M150 87 L172 87" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr)"/>
+          <rect x="174" y="14" width="138" height="148" rx="4" fill="rgba(13,20,32,0.95)" stroke="rgba(37,99,235,0.2)" stroke-width="0.8"/>
+          <text x="243" y="30" text-anchor="middle" fill="#60a5fa" font-size="7.5" font-family="monospace">AI RESPONSE</text>
+          <rect x="182" y="38" width="122" height="18" rx="3" fill="rgba(37,99,235,0.12)" stroke="rgba(37,99,235,0.2)" stroke-width="0.5"/>
+          <text x="190" y="50" fill="#93c5fd" font-size="6" font-family="monospace">Latest in AI this week?</text>
+          <rect x="182" y="62" width="122" height="38" rx="3" fill="rgba(6,182,212,0.07)" stroke="rgba(6,182,212,0.15)" stroke-width="0.5"/>
+          <text x="190" y="74" fill="#22d3ee" font-size="6" font-family="monospace">Based on web search:</text>
+          <text x="190" y="84" fill="#22d3ee" font-size="6" font-family="monospace">OpenAI released GPT-4o...</text>
+          <text x="190" y="94" fill="#22d3ee" font-size="6" font-family="monospace">Anthropic launched Claude 3.5</text>
+          <rect x="182" y="140" width="86" height="13" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(59,130,246,0.18)" stroke-width="0.5"/>
+          <text x="190" y="150" fill="rgba(100,116,139,0.5)" font-size="6" font-family="monospace">Search the web...</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">03 — LIVE DEMO</div>
+        <div class="ptit">AI Chatbot with Web Search</div>
+        <div class="pdesc">LangChain-powered chatbot with real-time web search tool augmentation — answers questions grounded in live internet data. Tool-augmented agent with streaming and Streamlit Cloud deployment.</div>
+        <div class="pstack"><span class="st">LangChain</span><span class="st">Web Search</span><span class="st">Groq</span><span class="st">Streamlit</span><span class="st">Agentic AI</span></div>
+        <div class="plinks">
+          <a class="pl lv" href="https://aniket-chatbot-with-web.streamlit.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Live Demo</a>
+          <a class="pl" href="https://github.com/anikettttt123/Chatbot_with_Web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 React Dashboard FEATURED -->
+    <div class="pc ft rev" data-tags="fs">
+      <div class="pvis">
+        <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="680" height="210" fill="#060a10"/>
+          <g stroke="rgba(37,99,235,0.06)" stroke-width="0.5"><line x1="0" y1="42" x2="680" y2="42"/><line x1="0" y1="84" x2="680" y2="84"/><line x1="0" y1="126" x2="680" y2="126"/><line x1="0" y1="168" x2="680" y2="168"/></g>
+          <rect x="14" y="14" width="96" height="182" rx="4" fill="rgba(13,20,32,0.95)" stroke="rgba(37,99,235,0.2)" stroke-width="0.8"/>
+          <text x="62" y="32" text-anchor="middle" fill="#60a5fa" font-size="7.5" font-family="monospace">⚛ AI TRACKER</text>
+          <line x1="20" y1="40" x2="104" y2="40" stroke="rgba(37,99,235,0.18)" stroke-width="0.5"/>
+          <rect x="20" y="48" width="84" height="15" rx="2" fill="rgba(37,99,235,0.2)"/><text x="62" y="59" text-anchor="middle" fill="#93c5fd" font-size="6.5" font-family="monospace">Dashboard</text>
+          <rect x="20" y="68" width="84" height="15" rx="2" fill="transparent"/><text x="62" y="79" text-anchor="middle" fill="#475569" font-size="6.5" font-family="monospace">Analytics</text>
+          <rect x="20" y="88" width="84" height="15" rx="2" fill="transparent"/><text x="62" y="99" text-anchor="middle" fill="#475569" font-size="6.5" font-family="monospace">Models</text>
+          <rect x="20" y="108" width="84" height="15" rx="2" fill="transparent"/><text x="62" y="119" text-anchor="middle" fill="#475569" font-size="6.5" font-family="monospace">Compare</text>
+          <rect x="20" y="128" width="84" height="15" rx="2" fill="transparent"/><text x="62" y="139" text-anchor="middle" fill="#475569" font-size="6.5" font-family="monospace">Settings</text>
+          <rect x="120" y="14" width="546" height="182" rx="4" fill="rgba(11,18,32,0.9)" stroke="rgba(37,99,235,0.14)" stroke-width="0.8"/>
+          <rect x="128" y="20" width="115" height="44" rx="3" fill="rgba(37,99,235,0.1)" stroke="rgba(37,99,235,0.2)" stroke-width="0.5"/>
+          <text x="138" y="35" fill="#60a5fa" font-size="6.5" font-family="monospace">MODELS TRACKED</text><text x="138" y="54" fill="#93c5fd" font-size="17" font-family="sans-serif" font-weight="800">24</text>
+          <rect x="252" y="20" width="115" height="44" rx="3" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.18)" stroke-width="0.5"/>
+          <text x="262" y="35" fill="#22d3ee" font-size="6.5" font-family="monospace">BENCHMARKS</text><text x="262" y="54" fill="#22d3ee" font-size="17" font-family="sans-serif" font-weight="800">142</text>
+          <rect x="376" y="20" width="115" height="44" rx="3" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.18)" stroke-width="0.5"/>
+          <text x="386" y="35" fill="#10b981" font-size="6.5" font-family="monospace">COMPARISONS</text><text x="386" y="54" fill="#10b981" font-size="17" font-family="sans-serif" font-weight="800">89</text>
+          <rect x="500" y="20" width="156" height="44" rx="3" fill="rgba(245,158,11,0.07)" stroke="rgba(245,158,11,0.18)" stroke-width="0.5"/>
+          <text x="510" y="35" fill="#f59e0b" font-size="6.5" font-family="monospace">AVG LATENCY</text><text x="510" y="54" fill="#f59e0b" font-size="17" font-family="sans-serif" font-weight="800">1.2s</text>
+          <rect x="128" y="74" width="310" height="114" rx="3" fill="rgba(13,20,32,0.8)" stroke="rgba(37,99,235,0.14)" stroke-width="0.5"/>
+          <text x="140" y="89" fill="#475569" font-size="6.5" font-family="monospace">PERFORMANCE OVER TIME</text>
+          <rect x="145" y="155" width="17" height="25" rx="1" fill="rgba(37,99,235,0.45)"/>
+          <rect x="170" y="142" width="17" height="38" rx="1" fill="rgba(37,99,235,0.55)"/>
+          <rect x="195" y="128" width="17" height="52" rx="1" fill="rgba(37,99,235,0.65)"/>
+          <rect x="220" y="136" width="17" height="44" rx="1" fill="rgba(6,182,212,0.55)"/>
+          <rect x="245" y="120" width="17" height="60" rx="1" fill="rgba(6,182,212,0.7)"/>
+          <rect x="270" y="110" width="17" height="70" rx="1" fill="rgba(6,182,212,0.8)"/>
+          <rect x="295" y="100" width="17" height="80" rx="1" fill="rgba(16,185,129,0.75)"/>
+          <rect x="320" y="91" width="17" height="89" rx="1" fill="rgba(16,185,129,0.9)"/>
+          <rect x="448" y="74" width="208" height="114" rx="3" fill="rgba(13,20,32,0.8)" stroke="rgba(37,99,235,0.14)" stroke-width="0.5"/>
+          <text x="460" y="89" fill="#475569" font-size="6.5" font-family="monospace">TOP MODELS</text>
+          <line x1="448" y1="94" x2="656" y2="94" stroke="rgba(37,99,235,0.14)" stroke-width="0.5"/>
+          <text x="460" y="108" fill="#60a5fa" font-size="6.5" font-family="monospace">GPT-4o</text><text x="618" y="108" fill="#10b981" font-size="6.5" font-family="monospace">98.2</text>
+          <text x="460" y="123" fill="#60a5fa" font-size="6.5" font-family="monospace">Claude 3.5 Sonnet</text><text x="618" y="123" fill="#10b981" font-size="6.5" font-family="monospace">97.8</text>
+          <text x="460" y="138" fill="#60a5fa" font-size="6.5" font-family="monospace">Gemini 1.5 Pro</text><text x="618" y="138" fill="#22d3ee" font-size="6.5" font-family="monospace">95.1</text>
+          <text x="460" y="153" fill="#60a5fa" font-size="6.5" font-family="monospace">Llama 3.1 70B</text><text x="618" y="153" fill="#22d3ee" font-size="6.5" font-family="monospace">91.4</text>
+          <text x="460" y="168" fill="#60a5fa" font-size="6.5" font-family="monospace">Mistral 7B</text><text x="618" y="168" fill="#f59e0b" font-size="6.5" font-family="monospace">87.9</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">04 — REACT.JS FULL STACK</div>
+        <div class="ptit">AI Model Benchmark Tracker — React Dashboard</div>
+        <div class="pdesc">Full-stack React.js + Spring Boot application for tracking and comparing LLM model performance across standardized tasks. Features real-time charts, model comparison tables, latency metrics, and RBAC for enterprise AI teams. Spring Boot REST backend with JWT auth, MySQL persistence, and AWS deployment with Docker + GitHub Actions CI/CD.</div>
+        <div class="pstack"><span class="st">React.js</span><span class="st">Spring Boot</span><span class="st">Java 21</span><span class="st">MySQL</span><span class="st">JWT</span><span class="st">AWS EC2</span><span class="st">Docker</span><span class="st">CI/CD</span><span class="st">Chart.js</span></div>
+        <div class="plinks"><a class="pl" href="https://github.com/anikettttt123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a></div>
+      </div>
+    </div>
+
+    <!-- 05 Patient Mgmt -->
+    <div class="pc rev" data-tags="fs">
+      <div class="pvis">
+        <svg viewBox="0 0 330 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="330" height="175" fill="#060a10"/>
+          <rect x="120" y="12" width="90" height="26" rx="3" fill="rgba(37,99,235,0.15)" stroke="#2563eb" stroke-width="0.8"/>
+          <text x="165" y="28" text-anchor="middle" fill="#60a5fa" font-size="7" font-family="monospace">API GATEWAY</text>
+          <line x1="165" y1="38" x2="75" y2="62" stroke="rgba(37,99,235,0.28)" stroke-width="0.8"/>
+          <line x1="165" y1="38" x2="165" y2="62" stroke="rgba(37,99,235,0.28)" stroke-width="0.8"/>
+          <line x1="165" y1="38" x2="255" y2="62" stroke="rgba(37,99,235,0.28)" stroke-width="0.8"/>
+          <rect x="28" y="62" width="94" height="26" rx="3" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="0.8"/>
+          <text x="75" y="78" text-anchor="middle" fill="#10b981" font-size="7" font-family="monospace">PATIENT SVC</text>
+          <rect x="118" y="62" width="94" height="26" rx="3" fill="rgba(6,182,212,0.1)" stroke="#06b6d4" stroke-width="0.8"/>
+          <text x="165" y="78" text-anchor="middle" fill="#22d3ee" font-size="7" font-family="monospace">APPT SVC</text>
+          <rect x="208" y="62" width="94" height="26" rx="3" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="0.8"/>
+          <text x="255" y="78" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="monospace">BILLING SVC</text>
+          <line x1="75" y1="88" x2="75" y2="112" stroke="rgba(16,185,129,0.2)" stroke-width="0.7"/>
+          <line x1="165" y1="88" x2="165" y2="112" stroke="rgba(6,182,212,0.2)" stroke-width="0.7"/>
+          <line x1="255" y1="88" x2="255" y2="112" stroke="rgba(245,158,11,0.2)" stroke-width="0.7"/>
+          <rect x="42" y="112" width="66" height="20" rx="2" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.2)" stroke-width="0.5"/>
+          <text x="75" y="125" text-anchor="middle" fill="#60a5fa" font-size="6.5" font-family="monospace">AWS RDS</text>
+          <rect x="132" y="112" width="66" height="20" rx="2" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.2)" stroke-width="0.5"/>
+          <text x="165" y="125" text-anchor="middle" fill="#60a5fa" font-size="6.5" font-family="monospace">AWS EC2</text>
+          <rect x="222" y="112" width="66" height="20" rx="2" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.2)" stroke-width="0.5"/>
+          <text x="255" y="125" text-anchor="middle" fill="#60a5fa" font-size="6.5" font-family="monospace">AWS S3</text>
+          <rect x="50" y="145" width="230" height="18" rx="3" fill="rgba(255,165,0,0.05)" stroke="rgba(255,165,0,0.15)" stroke-width="0.5"/>
+          <text x="165" y="157" text-anchor="middle" fill="rgba(255,165,0,0.55)" font-size="6.5" font-family="monospace">AWS CLOUD INFRASTRUCTURE</text>
+          <text x="16" y="16" fill="rgba(37,99,235,0.32)" font-size="7.5" font-family="monospace">MICROSERVICES · JWT · REACT</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">05</div>
+        <div class="ptit">Patient Management System</div>
+        <div class="pdesc">Full-stack microservices healthcare app — Spring Boot backends for records, appointments &amp; billing with JWT/RBAC. React.js frontend integrated via REST APIs. Deployed on AWS with auto-scaling.</div>
+        <div class="pstack"><span class="st">Spring Boot</span><span class="st">React.js</span><span class="st">AWS</span><span class="st">MySQL</span><span class="st">JWT</span><span class="st">Microservices</span></div>
+        <div class="plinks"><a class="pl" href="https://github.com/anikettttt123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a></div>
+      </div>
+    </div>
+
+    <!-- 06 Multi-Agent RAG -->
+    <div class="pc rev d1" data-tags="ai">
+      <div class="pvis">
+        <svg viewBox="0 0 330 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="330" height="175" fill="#060a10"/>
+          <circle cx="165" cy="87" r="50" fill="rgba(37,99,235,0.05)" stroke="rgba(37,99,235,0.18)" stroke-width="0.8" stroke-dasharray="4 3"/>
+          <circle cx="165" cy="87" r="32" fill="rgba(6,182,212,0.07)" stroke="rgba(6,182,212,0.22)" stroke-width="0.8"/>
+          <circle cx="165" cy="87" r="15" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="1"/>
+          <text x="165" y="91" text-anchor="middle" fill="#22d3ee" font-size="8" font-family="monospace">DB</text>
+          <circle cx="165" cy="35" r="10" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="0.7"/><text x="165" y="39" text-anchor="middle" fill="#60a5fa" font-size="6" font-family="monospace">PDF</text>
+          <circle cx="225" cy="57" r="10" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="0.7"/><text x="225" y="61" text-anchor="middle" fill="#60a5fa" font-size="6" font-family="monospace">WEB</text>
+          <circle cx="225" cy="118" r="10" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="0.7"/><text x="225" y="122" text-anchor="middle" fill="#60a5fa" font-size="6" font-family="monospace">TXT</text>
+          <circle cx="165" cy="140" r="10" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="0.7"/><text x="165" y="144" text-anchor="middle" fill="#60a5fa" font-size="6" font-family="monospace">CSV</text>
+          <circle cx="105" cy="118" r="10" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="0.7"/><text x="105" y="122" text-anchor="middle" fill="#60a5fa" font-size="6" font-family="monospace">MD</text>
+          <circle cx="105" cy="57" r="10" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="0.7"/><text x="105" y="61" text-anchor="middle" fill="#60a5fa" font-size="6" font-family="monospace">JSON</text>
+          <g stroke="rgba(6,182,212,0.18)" stroke-width="0.5" stroke-dasharray="2 2">
+            <line x1="165" y1="45" x2="165" y2="55"/><line x1="215" y1="60" x2="198" y2="70"/><line x1="215" y1="115" x2="198" y2="104"/><line x1="165" y1="130" x2="165" y2="102"/><line x1="115" y1="115" x2="133" y2="104"/><line x1="115" y1="60" x2="133" y2="70"/>
+          </g>
+          <text x="14" y="16" fill="rgba(6,182,212,0.35)" font-size="7.5" font-family="monospace">ASTRADB VECTOR STORE</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">06</div>
+        <div class="ptit">Multi-Agent RAG Chatbot</div>
+        <div class="pdesc">Multi-agent document Q&amp;A chatbot using LangGraph orchestration, LangChain loaders for multi-format ingestion, and AstraDB cloud vector store for persistent semantic search.</div>
+        <div class="pstack"><span class="st">LangGraph</span><span class="st">LangChain</span><span class="st">AstraDB</span><span class="st">Streamlit</span></div>
+        <div class="plinks"><a class="pl" href="https://github.com/anikettttt123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a></div>
+      </div>
+    </div>
+
+    <!-- 07 ASN Validation TCS -->
+    <div class="pc rev d2" data-tags="ai fs">
+      <div class="pvis">
+        <svg viewBox="0 0 330 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="330" height="175" fill="#060a10"/>
+          <rect x="12" y="68" width="60" height="28" rx="3" fill="rgba(37,99,235,0.12)" stroke="rgba(37,99,235,0.25)" stroke-width="0.7"/>
+          <text x="42" y="80" text-anchor="middle" fill="#60a5fa" font-size="6.5" font-family="monospace">EDIFACT</text>
+          <text x="42" y="90" text-anchor="middle" fill="#60a5fa" font-size="6.5" font-family="monospace">VDA FILE</text>
+          <defs><marker id="a3" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#2563eb"/></marker></defs>
+          <path d="M72 82 L100 82" stroke="rgba(37,99,235,0.4)" stroke-width="1" marker-end="url(#a3)"/>
+          <rect x="100" y="54" width="80" height="58" rx="3" fill="rgba(6,182,212,0.1)" stroke="#06b6d4" stroke-width="1"/>
+          <text x="140" y="74" text-anchor="middle" fill="#22d3ee" font-size="7" font-family="monospace">PYDANTIC</text>
+          <text x="140" y="85" text-anchor="middle" fill="#22d3ee" font-size="7" font-family="monospace">AI ENGINE</text>
+          <text x="140" y="100" text-anchor="middle" fill="rgba(6,182,212,0.5)" font-size="5.5" font-family="monospace">schema validation</text>
+          <path d="M180 74 L208 60" stroke="rgba(16,185,129,0.5)" stroke-width="0.8"/>
+          <path d="M180 96 L208 110" stroke="rgba(239,68,68,0.5)" stroke-width="0.8"/>
+          <rect x="208" y="48" width="80" height="22" rx="2" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.3)" stroke-width="0.7"/>
+          <text x="248" y="62" text-anchor="middle" fill="#10b981" font-size="7" font-family="monospace">✓ VALID → DB</text>
+          <rect x="208" y="99" width="80" height="22" rx="2" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.3)" stroke-width="0.7"/>
+          <text x="248" y="113" text-anchor="middle" fill="#ef4444" font-size="7" font-family="monospace">✗ ERROR → LOG</text>
+          <rect x="12" y="128" width="76" height="34" rx="3" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.18)" stroke-width="0.5"/>
+          <text x="50" y="144" text-anchor="middle" fill="#10b981" font-size="12" font-family="sans-serif" font-weight="800">−60%</text>
+          <text x="50" y="156" text-anchor="middle" fill="#475569" font-size="5.5" font-family="monospace">DATA ERRORS</text>
+          <rect x="100" y="128" width="76" height="34" rx="3" fill="rgba(6,182,212,0.07)" stroke="rgba(6,182,212,0.18)" stroke-width="0.5"/>
+          <text x="138" y="144" text-anchor="middle" fill="#22d3ee" font-size="12" font-family="sans-serif" font-weight="800">8h/wk</text>
+          <text x="138" y="156" text-anchor="middle" fill="#475569" font-size="5.5" font-family="monospace">TIME SAVED</text>
+          <text x="14" y="16" fill="rgba(6,182,212,0.35)" font-size="7.5" font-family="monospace">ASN VALIDATION · TCS</text>
+        </svg>
+        <div class="vov"></div>
+      </div>
+      <div class="pbody">
+        <div class="pnum">07 — TCS ENTERPRISE</div>
+        <div class="ptit">ASN File Validation Engine</div>
+        <div class="pdesc">AI-driven supply chain automation — Pydantic AI parses EDIFACT/VDA logistics files, eliminating ~8 hrs/week of manual review and cutting data errors by ~60% via schema-driven validation and REST integration.</div>
+        <div class="pstack"><span class="st">Pydantic AI</span><span class="st">Python</span><span class="st">EDIFACT</span><span class="st">VDA</span><span class="st">REST</span></div>
+        <div class="plinks"><span style="font-family:var(--mono);font-size:.6rem;color:var(--text3);">Internal TCS Project</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="ey">work_experience</div>
+  <h2 class="sh">Where I've <span>Worked</span></h2>
+  <div class="ewrap">
+    <div class="ec rev">
+      <div class="etop">
+        <div><div class="erole">Assistant System Engineer</div><div class="eco">Tata Consultancy Services (TCS)</div></div>
+        <div class="eperiod">Aug 2025 – Present<br/>Pune, India</div>
+      </div>
+      <div class="eproj">
+        <div class="eplabel">// Vehicle Manufacturing Backend — Java 21 · Spring Boot · MySQL · Spring Security</div>
+        <ul class="ebuls">
+          <li>Migrated Spring Boot backend from Java 8 to Java 21, refactoring ~15K lines of legacy code — leveraging modern language features, removing deprecated APIs, and improving long-term maintainability</li>
+          <li>Implemented Spring Security with JWT authentication and RBAC authorization, securing all REST API endpoints across 3+ distinct user tiers in a high-volume manufacturing system</li>
+          <li>Optimized MySQL queries, composite indexes, and pagination, reducing average API response time by ~40% and enabling 10x higher concurrent loads</li>
+          <li>Rebuilt REST API documentation via Postman collections — cut new engineer onboarding time from 3 days to under 1 day</li>
+        </ul>
+      </div>
+      <div class="eproj">
+        <div class="eplabel">// ASN File Validation Engine — Pydantic AI · Python · EDIFACT · VDA</div>
+        <ul class="ebuls">
+          <li>Built Pydantic AI-driven engine to auto-parse EDIFACT/VDA logistics files, eliminating ~8 hrs/week of manual review and reducing downstream data errors by ~60%</li>
+          <li>Schema-driven rules detecting missing tags, qualifier codes, and structural anomalies; integrated via REST hooks into supply chain workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="ey">contact</div>
+  <h2 class="sh">Let's <span>Connect</span></h2>
+  <div class="cwrap">
+    <div class="rev">
+      <p>Open to full-time roles in <strong>Backend Engineering</strong>, <strong>AI/ML Engineering</strong>, and <strong>GenAI product development</strong>. Always happy to discuss interesting problems, collaborations, or opportunities.</p>
+      <div class="clinks">
+        <a class="cl" href="mailto:helloaniket12@gmail.com">
+          <svg class="clico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          helloaniket12@gmail.com
+        </a>
+        <a class="cl" href="https://www.linkedin.com/in/aniket-pratap-singh-482738214/" target="_blank" rel="noopener">
+          <svg class="clico" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          <span class="cllabel">LinkedIn</span> — Aniket Pratap Singh
+        </a>
+        <a class="cl" href="https://github.com/anikettttt123" target="_blank" rel="noopener">
+          <svg class="clico" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="cllabel">GitHub</span> — anikettttt123 · 31 repos
+        </a>
+        <a class="cl" href="tel:+916264193206">
+          <svg class="clico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +91 6264193206
+        </a>
+      </div>
+    </div>
+    <form class="cform rev d2" onsubmit="handleSubmit(event)">
+      <div class="fg"><label class="fl">YOUR_NAME</label><input class="fi" type="text" placeholder="Jane Smith" required/></div>
+      <div class="fg"><label class="fl">YOUR_EMAIL</label><input class="fi" type="email" placeholder="jane@company.com" required/></div>
+      <div class="fg"><label class="fl">SUBJECT</label><input class="fi" type="text" placeholder="Job opportunity / Collaboration / Hello"/></div>
+      <div class="fg"><label class="fl">MESSAGE</label><textarea class="ft" placeholder="Hey Aniket, I came across your portfolio and..." required></textarea></div>
+      <button class="fsub" type="submit" id="fsub">send_message()</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fcp">© 2025 <span>Aniket Pratap Singh</span> · Built with ☕ &amp; curiosity</div>
+  <div class="fls">
+    <a href="https://www.linkedin.com/in/aniket-pratap-singh-482738214/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/anikettttt123" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:helloaniket12@gmail.com">Email</a>
+  </div>
+  <a class="btt" href="#hero">↑ back to top</a>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ar(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ar);})();
+document.querySelectorAll('a,button,.pc,.skc,.fb').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:.08});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+
+const bro=new IntersectionObserver(e=>e.forEach(x=>{
+  if(x.isIntersecting){
+    x.target.querySelectorAll('.sbf').forEach(b=>{b.style.transform=`scaleX(${b.dataset.w})`;b.classList.add('on');});
+    bro.unobserve(x.target);
+  }
+}),{threshold:.3});
+const sb=document.getElementById('sbars');
+if(sb)bro.observe(sb);
+
+const nav=document.getElementById('nav');
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+  let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)c=s.id;});
+  nls.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c));
+});
+
+document.querySelectorAll('.fb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.fb').forEach(b=>b.classList.remove('act'));
+    btn.classList.add('act');
+    const f=btn.dataset.f;
+    document.querySelectorAll('.pc').forEach(c=>{
+      const tags=(c.dataset.tags||'').split(' ');
+      const show=f==='all'||tags.includes(f);
+      c.style.opacity=show?'1':'0.18';
+      c.style.transform=show?'':'scale(0.97)';
+      c.style.pointerEvents=show?'auto':'none';
+      c.style.transition='all .3s';
+    });
+  });
+});
+
+// typed badge
+const bt=document.getElementById('badge-txt');
+const txt='Open to opportunities · Pune, India';
+let i=0;
+setTimeout(()=>{const iv=setInterval(()=>{bt.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(iv);i++;},38);},600);
+
+window.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*35,y=(e.clientY/window.innerHeight-.5)*35;
+  document.querySelectorAll('.hglow,.hglow2').forEach((g,i)=>{g.style.transform=`translate(${x*(i?-.5:1)}px,${y*(i?-.5:1)}px)`;});
+});
+
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('fsub');
+  btn.textContent='sending...';btn.style.opacity='.6';
+  setTimeout(()=>{
+    btn.textContent='message_sent ✓';btn.style.background='#10b981';btn.style.opacity='1';
+    e.target.reset();
+    setTimeout(()=>{btn.textContent='send_message()';btn.style.background='';},3500);
+  },1200);
+}
+</script>
+</body>
+</html>
